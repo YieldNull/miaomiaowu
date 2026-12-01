@@ -6,11 +6,11 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [
     tanstackRouter({
       target: 'react',
-      autoCodeSplitting: true,
+      autoCodeSplitting: false,
     }),
     react(),
     tailwindcss(),
@@ -24,6 +24,11 @@ export default defineConfig({
     outDir: path.resolve(__dirname, '../internal/web/dist'),
     emptyOutDir: true,
     sourcemap: true,
+    rollupOptions: {
+      output: {
+        inlineDynamicImports: true,
+      },
+    },
   },
   css: {
     devSourcemap: true,
